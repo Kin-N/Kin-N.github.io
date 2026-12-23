@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kin Nguyen, data science and math</title>
+<meta name="description" content="Hung (Kin) Nguyen studies data science and math at Knox College and is looking for a data internship.">
+<meta property="og:title" content="Kin Nguyen, data science and math">
+<meta property="og:description" content="Data science and math student at Knox College, looking for a data internship.">
+<meta property="og:image" content="https://kin-n.github.io/header-still.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23162e44' d='M0 0h8v8H0z'/%3E%3Cpath fill='%2362d6c4' d='M1 5h1v2H1zM3 3h1v4H3zM5 1h1v6H5z'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Pixelify Sans";src:url("https://cdn.jsdelivr.net/npm/@fontsource-variable/pixelify-sans/files/pixelify-sans-latin-wght-normal.woff2") format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url("https://cdn.jsdelivr.net/npm/@fontsource/atkinson-hyperlegible/files/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* Colours come from the banner */
+:root{
+  --paper:#eef1f2; --ink:#262f4a; --soft:#56607c; --line:#c5cdd6;
+  --purple:#6848a0; --wood:#966244; --wood-light:#b87c52;
+  --bezel:#0e121a; --screen:#162e44; --mint:#62d6c4; --coral:#fa8268; --blue:#5696c8; --lamp:#fad678;
+  --pixel:"Pixelify Sans",ui-monospace,monospace;
+  --body:"Atkinson Hyperlegible",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:1.125rem/1.6 var(--body)}
+a{color:var(--purple);text-underline-offset:.18em;text-decoration-thickness:2px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2{font-family:var(--pixel);line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(1.75rem,3.4vw,2.375rem);font-weight:600}
+
+.room img{display:block;width:100%;height:min(46.875vw,66vh);min-height:230px;object-fit:cover;object-position:62% 0;image-rendering:pixelated;background:#1e2f38}
+.room{border-bottom:12px solid var(--wood);box-shadow:inset 0 -4px var(--wood-light)}
+
+main,footer{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.intro{display:grid;grid-template-columns:7fr 5fr;gap:1.5rem 4rem;align-items:end;padding:3.5rem 0 5rem}
+h1{font-size:clamp(3rem,8.5vw,6.25rem);font-weight:700;letter-spacing:-.01em}
+.intro p+p{margin-top:1rem}
+.links{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;font-weight:700}
+.links a{padding:.35rem 0}
+
+/* The monitor */
+.monitor{margin-top:5rem;background:var(--screen);border:14px solid var(--bezel);color:#dfe9ee;padding:clamp(1.25rem,3vw,2.5rem)}
+.monitor h2{color:var(--lamp)}
+.monitor .lede{max-width:58ch;margin:.75rem 0 1.5rem}
+.plots{display:grid;grid-template-columns:3fr 2fr;gap:2rem}
+.plots svg{display:block;width:100%;height:auto;overflow:visible}
+#scatter{cursor:crosshair;touch-action:manipulation}
+#scatter circle{fill:var(--mint);cursor:grab;touch-action:none}
+#scatter circle:hover{fill:#fff}
+.axis{stroke:#78a0af;stroke-width:3}
+.fit{stroke:var(--coral);stroke-width:4}
+.resid{stroke:var(--coral);stroke-width:1.5;opacity:.45}
+.bar{fill:var(--blue)}
+.curve{fill:none;stroke:var(--lamp);stroke-width:4}
+figure{margin:0} figcaption{margin-top:.75rem;font-size:1rem;color:#b5c8d2}
+.read{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.75rem}
+.read output{flex:1 1 20rem;font-size:1.125rem;font-variant-numeric:tabular-nums;min-height:3.2em}
+button{font:600 1.125rem/1 var(--pixel);color:var(--bezel);background:var(--mint);border:0;padding:.85rem 1.1rem;cursor:pointer;box-shadow:0 4px #2f8f84}
+button:active{transform:translateY(4px);box-shadow:none}
+button.quiet{background:#b5c8d2;box-shadow:0 4px #6d8794}
+.monitor :focus-visible{outline-color:var(--lamp)}
+
+.row{display:grid;grid-template-columns:4fr 8fr;gap:1.25rem 4rem;padding-top:5rem}
+.tools{font-size:clamp(1.375rem,2.6vw,1.75rem);line-height:1.4}
+.first{padding-top:0}
+.entries{display:grid;gap:2.25rem;max-width:66ch}
+h3{font-size:1.375rem;line-height:1.3;text-wrap:balance}
+.when{color:var(--soft);font-size:1rem;margin:.2rem 0 .6rem}
+.found{margin-top:.75rem;padding-left:1rem;border-left:6px solid var(--mint);font-weight:700}
+.entries ul{margin:0;padding-left:1.2rem} .entries li+li{margin-top:.35rem}
+footer{padding:5rem 0 4rem}
+footer h2{margin-bottom:.75rem}
+@media (max-width:760px){
+  .intro,.plots,.row{grid-template-columns:1fr}
+  .intro{padding:2.25rem 0 3.5rem}
+  .row{padding-top:3.5rem} .first{padding-top:0} .monitor{margin-top:3.5rem}
+  .monitor{border-width:8px;margin-inline:-.75rem}
+}
+</style>
+</head>
+<body>
+<header class="room">
+  <picture>
+    <source srcset="header-still.png" media="(prefers-reduced-motion: reduce)">
+    <img src="header.gif" width="1280" height="600" alt="Pixel art of Kin leaning back with his feet on the desk on a rainy night, studying a regression and a histogram on a large monitor.">
+  </picture>
+</header>
+
+<main>
+  <section class="intro">
+    <h1>Kin Nguyen</h1>
+    <div>
+      <p>I’m Hung, but please call me Kin. I study data science and math at Knox College, class of 2029. I’m looking for an internship in data science, data analytics, or data and analytics engineering.</p>
+      <p class="links">
+        <a href="mailto:tienhuwgnguyen@gmail.com">Email</a>
+        <a href="https://www.linkedin.com/in/kin-nguyen/">LinkedIn</a>
+        <a href="https://github.com/Kin-N">GitHub</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- To add a project, copy one <article> block. To link it, wrap the title: <h3><a href="...">Title</a></h3> -->
+  <section class="row first">
+    <h2>Projects</h2>
+    <div class="entries">
+      <article>
+        <h3>What makes a movie a weekend hit or a cult classic?</h3>
+        <p class="when">Assistant researcher and data analyst, May to December 2024</p>
+        <p>We ran an NLP analysis of 620 movie scripts, matched with box office data and more than 15,000 online reviews. I helped build and evaluate three models (linear regression, logistic regression, and random forest) to forecast opening weekend and long-term revenue, and helped design a dashboard comparing blockbusters with cult classics.</p>
+        <p class="found">Scripts with wider emotional swings and structured character arcs were associated with 18–25% higher long-term revenue.</p>
+      </article>
+      <article>
+        <h3>Does volatility track monthly returns in the S&amp;P 500?</h3>
+        <p class="when">Team of three, Quantitative Club, 2026</p>
+        <p>We used linear regression and correlation analysis in Excel to study how volatility relates to monthly returns, across more than 1,200 trading days.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Experience</h2>
+    <div class="entries">
+      <article>
+        <h3>Business analyst intern and data analytics trainee</h3>
+        <p class="when">Data Analytics Fundamental K11, Hanoi (remote), January to March 2026</p>
+        <ul>
+          <li>Cleaned, transformed, and validated data in SQL and Excel, making preprocessing 25% more efficient.</li>
+          <li>Built and maintained dashboards of sales and operational metrics for cross-functional teams.</li>
+          <li>Worked in a team of 6 to 10 on weekly reports tracking more than 10 KPIs.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="monitor" aria-labelledby="demo">
+    <h2 id="demo">My residuals are normal. Try to change that.</h2>
+    <p class="lede">Click the plot to add a point, or drag one somewhere rude. The line refits by least squares and the residuals get retested every time. The data is made up.</p>
+    <div class="plots">
+      <figure>
+        <svg id="scatter" viewBox="0 0 600 380" role="img" aria-label="Scatter plot with a fitted regression line"></svg>
+        <figcaption>Points and the fitted line</figcaption>
+      </figure>
+      <figure>
+        <svg id="hist" viewBox="0 0 400 380" role="img" aria-label="Histogram of standardized residuals with a normal curve"></svg>
+        <figcaption>Residuals against a normal curve, in standard deviations</figcaption>
+      </figure>
+    </div>
+    <div class="read">
+      <output id="out" aria-live="polite"></output>
+      <button type="button" id="outlier">Add an outlier</button>
+      <button type="button" id="reset" class="quiet">Start over</button>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Education</h2>
+    <div class="entries">
+      <article>
+        <h3>Knox College</h3>
+        <p class="when">B.S. in Mathematics and Data Science, expected June 2029</p>
+        <p>Dean’s List, 3.67 GPA. Coursework in statistics, linear algebra, Calculus II, and program design and methodology.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>On campus</h2>
+    <div class="entries">
+      <article>
+        <h3>Treasurer, Vietnamese Club</h3>
+        <p class="when">November 2025 to present</p>
+        <p>I manage a $600 annual budget across 5 to 8 events and present monthly summaries to the board and our faculty advisor.</p>
+      </article>
+      <article>
+        <h3>Member, Quantitative Club</h3>
+        <p class="when">January 2026 to present</p>
+        <p>Weekly workshops on probability, regression, and financial modeling, plus practice with hypothesis testing and feature engineering on datasets of 10,000 to 50,000 rows.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="row">
+    <h2>Tools I use</h2>
+    <p class="tools">Python with Pandas and NumPy, SQL, Power BI and DAX, Excel, R, and Java.</p>
+  </section>
+</main>
+
+<footer>
+  <h2>Have a dataset that needs a second look?</h2>
+  <p>Write to me at <a href="mailto:tienhuwgnguyen@gmail.com">tienhuwgnguyen@gmail.com</a> or connect with me on <a href="https://www.linkedin.com/in/kin-nguyen/">LinkedIn</a>.</p>
+</footer>
+
+<script>
+/* Regression playground. Data space: x 0 to 10, y 0 to 10. */
+const NS = "http://www.w3.org/2000/svg";
+const S = document.getElementById("scatter"), Hi = document.getElementById("hist");
+const W = 600, H = 380, X = x => 20 + x * 57, Y = y => 360 - y * 34;
+const noise = [-.3,.5,-.9,.2,1.1,-.5,.05,-1.3,.7,-.1,.4,-.7,1.5,-.2,.9,-1.0,.3,-.4,.6,-1.6,.15,.8,-.6,0];
+const start = () => noise.map((e, i) => ({ x: .5 + i * .39, y: 1.8 + .62 * (.5 + i * .39) + e * .8 }));
+let pts = start(), drag = null;
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const add = (svg, tag, attrs) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); svg.append(n); return n; };
+
+function draw() {
+  const n = pts.length, mean = f => pts.reduce((s, p) => s + f(p), 0) / n;
+  const mx = mean(p => p.x), my = mean(p => p.y);
+  const sxx = mean(p => (p.x - mx) ** 2), sxy = mean(p => (p.x - mx) * (p.y - my)), syy = mean(p => (p.y - my) ** 2);
+  const b = sxy / sxx, a = my - b * mx;
+  const res = pts.map(p => p.y - a - b * p.x);
+  const m = k => res.reduce((s, r) => s + r ** k, 0) / n;
+  const sd = Math.sqrt(m(2)), skew = m(3) / sd ** 3, kurt = m(4) / sd ** 4;
+  const jb = n / 6 * (skew ** 2 + (kurt - 3) ** 2 / 4), p = Math.exp(-jb / 2);  // chi-square, 2 df
+  const r2 = syy ? 1 - sd * sd / syy : 0;
+
+  S.replaceChildren();
+  add(S, "path", { class: "axis", d: "M20 10V360H590", fill: "none" });
+  const clip = add(S, "clipPath", { id: "c" }); add(clip, "rect", { x: 20, y: 10, width: 570, height: 350 });
+  const g = add(S, "g", { "clip-path": "url(#c)" });
+  pts.forEach(q => add(g, "line", { class: "resid", x1: X(q.x), x2: X(q.x), y1: Y(q.y), y2: Y(a + b * q.x) }));
+  add(g, "line", { class: "fit", x1: X(0), y1: Y(a), x2: X(10), y2: Y(a + b * 10) });
+  pts.forEach((q, i) => add(S, "circle", { cx: X(q.x), cy: Y(q.y), r: 8, "data-i": i }));
+
+  Hi.replaceChildren();
+  const bins = Array(14).fill(0), w = .5, hx = z => 200 + z * 54;
+  res.forEach(r => bins[clamp(Math.floor((r / sd + 3.5) / w), 0, 13)]++);
+  const dens = bins.map(c => c / n / w), top = Math.max(.5, ...dens), hy = d => 360 - d / top * 335;
+  dens.forEach((d, i) => d && add(Hi, "rect", { class: "bar", x: hx(-3.5 + i * w) + 2, y: hy(d), width: 23, height: 360 - hy(d) }));
+  let path = "";
+  for (let z = -3.5; z <= 3.501; z += .1) path += (path ? "L" : "M") + hx(z).toFixed(1) + " " + hy(Math.exp(-z * z / 2) / 2.5066).toFixed(1);
+  add(Hi, "path", { class: "curve", d: path });
+  add(Hi, "path", { class: "axis", d: "M8 360H392", fill: "none" });
+
+  const ps = p < .001 ? "p < 0.001" : "p = " + p.toFixed(3);
+  document.getElementById("out").textContent =
+    `y = ${a.toFixed(2)} ${b < 0 ? "−" : "+"} ${Math.abs(b).toFixed(2)}x, R² = ${r2.toFixed(2)}. ` +
+    (p > .05 ? `Jarque–Bera ${ps}: no sign the residuals aren’t normal.` : `Jarque–Bera ${ps}: not normal anymore. Nice work.`);
+}
+const at = e => { const r = S.getBoundingClientRect();
+  return { x: clamp(((e.clientX - r.left) / r.width * W - 20) / 57, 0, 10), y: clamp((360 - (e.clientY - r.top) / r.height * H) / 34, 0, 10.2) }; };
+let moved = false;
+S.addEventListener("pointerdown", e => { moved = false;
+  if (e.target.dataset.i !== undefined) { drag = +e.target.dataset.i; e.preventDefault(); } });
+addEventListener("pointermove", e => { if (drag !== null) { moved = true; pts[drag] = at(e); draw(); } });
+for (const t of ["pointerup", "pointercancel"]) addEventListener(t, () => { if (drag !== null) { drag = null; moved = true; } });
+S.addEventListener("click", e => { if (!moved && pts.length < 200) { pts.push(at(e)); draw(); } moved = false; });
+document.getElementById("outlier").onclick = () => { if (pts.length < 200) { pts.push({ x: 8 + Math.random() * 1.8, y: Math.random() * .8 }); draw(); } };
+document.getElementById("reset").onclick = () => { pts = start(); draw(); };
+draw();
+</script>
+</body>
+</html>
